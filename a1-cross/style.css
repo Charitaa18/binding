@@ -77,12 +77,12 @@ mark {
 
 .key-argument {
 
-	.note {
-		color: var(--accent-red);
+	.note1 {
+		color: var(--primary-blue);
 	}
 
-	.note-content {
-		border: dashed var(--accent-red) 0.1rem;
+	.note-content1 {
+		border: dashed var(--primary-blue) 0.1rem;
 
 		p.design {
 			color:var(--primary-green);
@@ -98,7 +98,7 @@ mark {
 .sticky-note {
 
 	.sticky-label {
-		color: var(--accent-red);
+		color: var(--primary-blue);
 	}
 }
 
