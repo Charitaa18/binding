@@ -61,7 +61,7 @@ mark {
 	background-color: var(--highlight);
 }
 
-#top {
+#top, .article-link {
 	background-color: var(--stickynote);
 }
 
