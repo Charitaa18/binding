@@ -101,6 +101,11 @@ body {
 		0.9rem 0 0 0 var(--background-opt1),
 		1.0rem 0 0 0 rgb(213, 213, 213),
 		1.4rem 0 0.6rem -0.4rem rgba(68, 68, 68, 0.25);
+			/* https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/box-shadow
+			https://chatgpt.com/s/t_6b0f32c8049c81918a536b6d29b1021f
+			Soft shadow followed by the background line to represent the paper and finally a thin grey line with another shadow (on repeat!).
+			Horizontal offset, vertical offset, blur, spread and colour/opacity
+			when you give a negative spread it tightens the shadow spread so 0.7 -0.2 means the shadow will start from 0.5 where the previous line ends */
 
 	/* &::before {
 		content: "";
