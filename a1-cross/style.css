@@ -1,10 +1,8 @@
 :root {
 /* BACKGROUND */
---background-opt1: rgb(244, 244, 244);
+--background-opt1: rgb(239, 239, 239);
 /* COLOURS */
 --primary-black: rgb(0, 0, 0);
---primary-white: rgb(243, 243, 243);
---primary-blue: rgb(0, 134, 146);
 --primary-green:rgb(1, 199, 126);
 --primary-purple:rgb(101, 66, 227);
 --primary-grey:rgb(42, 41, 43);

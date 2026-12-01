@@ -46,6 +46,7 @@
 --subheading-sm: var(--text-lrg);
 --subheading-lrg: calc(1.2* var(--subheading-sm));
 --heading: var(--text-xlrg);
+--heading-md: calc(1.5*var(--heading));
 --heading-lrg: var(--text-xxlrg);
 /* LEADING */
 --tight: 1;
@@ -91,6 +92,9 @@ body {
 	padding-inline-start: var(--paragraph-spacing);
 	position: relative;
 	padding-block-start: var(--divider-spacing);
+	border-inline-end: solid rgb(213, 213, 213) 0.1rem;
+	box-shadow: 0.5rem 0 0.6rem -0.5rem rgb(0 0 0 / 25%);
+
 
 	/* &::before {
 		content: "";
@@ -139,7 +143,7 @@ h1{
 	line-height: var(--tight);
 
 	/* @media (width > 600px) { */
-		font-size: clamp(var(--subheading-lrg), 10vw , var(--heading-lrg));
+		font-size: clamp(var(--subheading-lrg), 10vw , var(--heading-md));
 
 	span{
 		/* padding-inline: 0.5rem; */
@@ -669,6 +673,7 @@ li.reference {
 
 	p {
 		margin-block-start: 0;
+		rotate: 1.5deg;
 	}
 
 	.sticky-label {
@@ -685,7 +690,7 @@ li.reference {
 		font-family: var(--heading-typeface);
 		text-decoration: double underline;
 		display: inline-block;
-		rotate: -1deg;
+		rotate: -1.5deg;
 	}
 
 	&.sticky1 {
