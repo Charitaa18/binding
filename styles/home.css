@@ -131,7 +131,7 @@ P {
 	&.theme {
 		color: var(--accent-red);
 		font-family:var(--accent-typeface);
-		font-size: var(--subheading-sm);
+		font-size: var(--metadata);
 	}
 }
 
@@ -256,6 +256,10 @@ section {
 		}
 
 	}
+	&[open] .divider-title {
+		border-bottom-left-radius: 0;
+		border-bottom-right-radius: 0;
+	}
 
 	&[open] .divider-title::after {
 		transform: rotate(90deg);
@@ -284,6 +288,8 @@ section {
 		padding-block-start: var(--base-spacing);
 		padding-block-end: var(--paragraph-spacing);
 		padding-inline: var(--paragraph-spacing);
+		border-top-left-radius: 0;
+		border-top-right-radius: 0;
 
 		a {
 			display: block;

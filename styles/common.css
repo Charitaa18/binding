@@ -159,11 +159,11 @@ article {
 	/* https://chatgpt.com/share/6b07d44c-805c-83ea-807a-c24303e6161e */
 }
 
-@media (prefers-reduced-motion: no-preference) {
+/* @media (prefers-reduced-motion: no-preference) {
 	article {
 		animation-name: none;
 	}
-}
+} */
 
 h1{
 	color: var(--primary-grey);
@@ -400,7 +400,7 @@ nav {
 }
 
 .toc li {
-	font-size: clamp(var(--content), 3vw , var(--metadata));
+	font-size: clamp(var(--content), 2vw , var(--metadata));
 }
 
 blockquote p{
