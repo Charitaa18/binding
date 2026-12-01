@@ -575,6 +575,7 @@ li.reference {
 	inset: 0;
 	/* inset-block-start: var(--section-spacing); */
 	background-color: var(--background-opt1);
+	z-index: 2;
 
 	.section-number {
 		font-size: clamp(var(--subheading-xsm), 6vw , var(--subheading-lrg));
@@ -616,17 +617,18 @@ li.reference {
 	flex-direction: column;
 	row-gap: var(--paragraph-spacing);
 	font-family: var(--accent-typeface);
-	margin-block-start: var(--paragraph-spacing);
+	margin-block-start: var(--base-spacing-lrg);
 
 	.note1, .note2 {
-		color: var(--accent-red);
+		color: var(--primary-blue);
 		font-size: var(--metadata);
 
 		&.note1 {
 			rotate: -2.5deg;
 		}
+
 		&.note2 {
-			rotate: 2deg;
+			rotate: 1deg;
 		}
 	}
 
@@ -637,21 +639,28 @@ li.reference {
 		row-gap: var(--base-spacing);
 		padding-inline: var(--paragraph-spacing);
 		padding-block:var(--paragraph-spacing);
-		border: dashed var(--accent-red) 0.1rem;
+		border: dashed var(--primary-blue) 0.1rem;
 		border-radius: 1rem;
 		font-size: var(--content);
 		max-inline-size: var(--page-max-keyargument);
 		rotate: -1deg;
+		margin-block-end: var(--base-spacing-lrg);
 
 		&.note-content1 {
 			rotate: -1deg;
 		}
 		&.note-content2 {
-			rotate: 1.5deg;
+			rotate: 1deg;
+
+			& p.design {
+				rotate: -1deg;
+			}
 		}
 
 		p.design {
-			font-size: calc(1.1*var(--metadata));
+			/* font-size: calc(1.1*var(--metadata)); */
+			font-size: var(--metadata);
+			line-height: var(--regular);
 			color:var(--primary-green);
 		}
 
