@@ -435,18 +435,20 @@ a {
 		}
 	}
 
-	&.article, &.author {
-	text-decoration: none;
-	font-family: var(--primary-typeface);
-	}
-
 	&.author {
+		font-family: var(--primary-typeface);
 		font-size: clamp(var(--text-sml), 1.5vw , var(--metadata));
+		text-decoration: none;
 	}
-	&.article {
-		font-size: var(--references);
+	&.article-link {
+		font-family: var(--accent-typeface);
+		/* font-size: var(--references); */
 		text-decoration: underline;
 		display: block;
+		padding: var(--paragraph-spacing);
+		font-size: clamp(var(--references), 1.5vw, var(--content));
+		margin-block-start: var(--section-spacing);
+		/* border: 0.4rem dotted var(--primary-blue); */
 	}
 }
 
@@ -520,10 +522,11 @@ mark {
 	font-size: var(--references);
 	padding: var(--paragraph-spacing);
 	/* border-radius: 2rem; */
-	margin-block-start: var(--section-spacing);
+	margin-block-start: var(--paragraph-spacing);
 	margin-block-end: var(--section-spacing);
 	text-decoration: none;
 	font-size: clamp(var(--references), 1.5vw, var(--content));
+	/* border: 0.2rem dashed var(--primary-blue); */
 }
 
 span.author {

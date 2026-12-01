@@ -64,9 +64,11 @@ mark {
 	}
 }
 
-#top {
+#top, .article-link {
 	background-color: var(--stickynote);
 }
+
+
 
 .section-header {
 
