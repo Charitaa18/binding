@@ -11,7 +11,7 @@
 --primary-blue: rgb(0, 134, 146);
 --primary-green:rgb(1, 199, 126);
 --primary-purple:rgb(101, 66, 227);
---primary-grey:rgb(39, 38, 42);
+--primary-grey:rgb(42, 41, 43);
 --primary-orange: rgb(214, 97, 24);
 --pastel-blue:rgb(161, 232, 236);
 --pastel-yellow:rgb(234, 227, 159);
@@ -54,12 +54,13 @@
 --open:1.8;
 --loose: 2;
 /* WEIGHT */
---base-weight:100;
---thin-wt: calc(1.5*var(--base-weight));
---regular-wt: calc(1.5*var(--thin-wt));
---semibold-wt: calc(1.5*var(--regular-wt));
---bold-wt: calc(1.5*var(--semibold-wt));
---extrabold-wt: calc(1.5*var(--bold-wt));
+--base-wt:100;
+--thin-wt: var(--base-wt);
+--light-wt: calc(2*var(--base-wt));
+--regular-wt: calc(3*var(--base-wt));
+--semibold-wt: calc(4*var(--base-wt));
+--bold-wt: calc(6*var(--base-wt));
+--extrabold-wt: calc(8*var(--base-wt));
 /* SPACING */
 --base-spacing: var(--basetext);
 --base-spacing-lrg: calc(1.5*var(--base-spacing));
@@ -211,7 +212,7 @@ h3 {
 P {
 	margin-block-start: var(--base-spacing-lrg);
 	color: var(--primary-black);
-	font-weight: var(--semibold-wt);
+	font-weight: var(--regular-wt);
 	line-height: var(--relaxed);
 	font-size: var(--content);
 	max-inline-size: 75ch;
@@ -221,9 +222,9 @@ P {
 	}
 
 	&.prologue {
-		font-weight: var(--thin-wt);
+		font-weight: var(--light-wt);
 		color: var(--primary-grey);
-		font-size: clamp(calc(var(--content)/1.2), 2.5vw, calc(1.2 * var(--content)));
+		font-size: clamp(calc(var(--content)/1.2), 2.5vw, var(--content));
 	}
 }
 
@@ -402,13 +403,23 @@ nav {
 	font-size: clamp(var(--content), 3vw , var(--metadata));
 }
 
-blockquote {
+blockquote p{
 	font-weight: var(--regular-wt);
+	margin-inline-start: var(--base-spacing);
+	color: var(--primary-grey);
+	/* border-left: solid 0.1rem var(--primary-grey); */
+	/* padding-inline-start: var(--base-spacing); */
+
+	mark {
+		font-weight: var(--regular-wt);
+		color: var(--primary-grey);
+	}
 }
 
 ul {
 	list-style-type: disc;
-	font-size: clamp(var(--content), 1.5vw , var(--metadata));
+	/* font-size: clamp(var(--content), 1.5vw , var(--metadata)); */
+	font-size: var(--content);
 	list-style-position: outside;
 	padding-inline-start: 1.3rem;
 	/* text-indent: -0.5rem; */
@@ -417,6 +428,7 @@ ul {
 		/* By setting the indent in a negative number, the start of the first line pops out by that value. The rest of the content remains untouched.  */
 	li{
 		padding: var(--base-spacing);
+		font-weight: var(--regular-wt);
 	}
 }
 
@@ -424,6 +436,10 @@ ul {
 ol {
 	list-style-type: none;
 	list-style-position: outside;
+
+	li {
+		font-weight: var(--regular-wt);
+	}
 }
 
 a {
@@ -454,7 +470,14 @@ a {
 
 em, cite{
 	font-style: italic;
-	font-weight: var(--thin-wt);
+
+	& cite {
+		font-weight: var(--thin-wt);
+	}
+
+	& em {
+		font-weight: var(--regular-wt);
+	}
 }
 
 strong {
@@ -489,7 +512,7 @@ aside {
 
 mark {
 	color: var(--primary-black);
-	font-weight: var(--semibold-wt);
+	font-weight: var(--regular-wt);
 	background-color: var(--highlight);
 	padding-inline: 0.1rem;
 	border-radius: 0.2rem;
