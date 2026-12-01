@@ -15,8 +15,8 @@
 --primary-orange: rgb(214, 97, 24);
 --pastel-blue:rgb(161, 232, 236);
 --pastel-yellow:rgb(234, 227, 159);
---pastel-green:rgb(202, 239, 197);
---pastel-purple: rgb(179, 163, 234);
+--pastel-green:rgb(210, 241, 206);
+--pastel-purple: rgba(180, 163, 234, 0.808);
 --accent2:rgb(226, 177, 0);
 --accent-red: rgb(192, 45, 45);
 --accent-pink:rgb(244, 228, 228);
@@ -571,11 +571,14 @@ li.reference {
 	gap: var(--paragraph-spacing);
 	align-items: center;
 	justify-content: center;
-	position: sticky;
-	inset: 0;
-	/* inset-block-start: var(--section-spacing); */
-	background-color: var(--background-opt1);
-	z-index: 2;
+
+	@media (width > 768px) {
+		position: sticky;
+		inset: 0;
+		/* inset-block-start: var(--section-spacing); */
+		background-color: var(--background-opt1);
+		z-index: 2;
+	}
 
 	.section-number {
 		font-size: clamp(var(--subheading-xsm), 6vw , var(--subheading-lrg));

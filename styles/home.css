@@ -160,6 +160,7 @@ section {
 
 .combining {
 	margin-block-start: var(--divider-spacing);
+	padding-block-end: var(--divider-spacing);
 }
 
 .reading-cross {
