@@ -204,7 +204,7 @@ nav.articles {
 		margin-block-end: 0;
 		/* top red margin */
 		/* Removing the same amount of space given to the entire body by using negative paragraph spacing so the red line extends till the end */
-		margin-inline-start: calc(-1 * var(--paragraph-spacing));
+		margin-inline: calc(-1 * var(--paragraph-spacing));
 		border-block-end: solid var(--accent-red) 0.2rem;
 
 		@media (width > 768px) {

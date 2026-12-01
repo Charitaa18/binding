@@ -87,7 +87,7 @@ h1{
 	line-height: var(--tight);
 
 	/* @media (width > 600px) { */
-		font-size: clamp(var(--heading), 14vw , var(--heading-lrg));
+		font-size: clamp(calc(var(--heading)/1.1), 10vw , var(--heading-lrg));
 }
 
 h2, h3 {
