@@ -679,6 +679,7 @@ li.reference {
 	}
 	span.sticky-highlight {
 		font-weight: var(--bold-wt);
+		/* font-size: var(--text-md); */
 	}
 	.sticky-accent {
 		font-family: var(--heading-typeface);
