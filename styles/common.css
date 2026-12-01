@@ -75,7 +75,7 @@
 --page-max-stickywide: 30rem;
 --page-max-keyargument: 45rem;
 --page-max-phone: 50rem;
---page-max-laptop:70rem;
+--page-max-laptop:65rem;
 }
 
 body {
@@ -114,13 +114,13 @@ body {
 	@media (width > 768px) {
 		/* margin-inline: auto; */
 		padding-inline: var(--section-spacing);
-		padding-block-start: 0;
+		padding-block-start: var(--paragraph-spacing);
 		/* So that the extra space for the holes goes away */
 		max-inline-size: clamp(40rem, 90vw , var(--page-max-laptop));
 			/* Range of values between a defined minimum bound and a maximum bound. */
 			/* https://typography-interaction-2627.github.io/topic/responsive/#clamp */
 			/* setting the min, preferred value and max width of the screen respectively when the screen width goes over 768px */
-		border-inline-start: solid var(--accent-red) 0.2rem;
+		/* border-block-start: solid var(--accent-red) 0.2rem; */
 	}
 
 	@media (width > 1200px) {
@@ -217,7 +217,7 @@ P {
 	max-inline-size: 75ch;
 
 	@media (width > 768px) {
-		font-size: calc(1.2* var(--content));
+		/* font-size: calc(1.1* var(--content)); */
 	}
 
 	&.prologue {
@@ -228,7 +228,7 @@ P {
 }
 
 nav.articles {
-	margin-block-start: var(--paragraph-spacing);
+	margin-block-start: 0;
 
 	ol {
 		display: flex;
@@ -727,7 +727,7 @@ li.reference {
 			/* https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Positioned_layout/Using_z-index */
 		/* margin-block-start: -10*; */
 		transition-delay: 0.5s;
-		transition-duration: 1.5s;
+		transition-duration: 1.2s;
 		transition-property: translate;
 		transition-timing-function: ease-out;
 		/* transition-timing-function: steps(2, end); */

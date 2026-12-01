@@ -72,7 +72,7 @@
 --page-max-sticky: 20rem;
 --page-max-stickywide: 30rem;
 --page-max-phone: 50rem;
---page-max-laptop:75rem;
+--page-max-laptop:65rem;
 /* SHADOW */
 --shadow1: 0 0.2rem 0.4rem rgb(0 0 0/20%);
 --shadow2: 0 0.2rem 0.4rem rgb(0 0 0/30%);
@@ -87,18 +87,7 @@ h1{
 	line-height: var(--tight);
 
 	/* @media (width > 600px) { */
-		font-size: clamp(var(--subheading-lrg), 14vw , var(--heading-lrg));
-
-	span{
-		/* padding-inline: 0.5rem; */
-		font-family: var(--accent-typeface);
-		font-size: clamp(var(--subheading-lrg), 12vw , var(--heading-lrg));
-		color:var(--primary-purple);
-		letter-spacing: 0.2em;
-		display: inline-block;
-		/* so that rotate works on an inline element */
-		rotate: -2deg;
-	}
+		font-size: clamp(var(--heading), 14vw , var(--heading-lrg));
 }
 
 h2, h3 {
@@ -137,47 +126,33 @@ P {
 	color: var(--primary-black);
 	font-weight: var(--semibold-wt);
 	line-height: var(--relaxed);
-	font-size: clamp(var(--content), 2.5vw, calc(1.4 * var(--content)));
+	font-size: clamp(var(--content), 2vw, calc(1.1 * var(--content)));
 
 	&.theme {
 		color: var(--accent-red);
 		font-family:var(--accent-typeface);
+		font-size: var(--subheading-sm);
 	}
 }
 
 nav.articles {
+	/* display: none; */
+	ol {
+	border-block-end: solid var(--accent-red) 0.2rem;
 
-	li:nth-child(1) a {
-		background-color: var(--primary-blue);
-	}
-
-	li:nth-child(2) a {
-		background-color: var(--pastel-green);
-	}
-
-	li:nth-child(3) a {
-		background-color: var(--pastel-yellow);
-	}
-
-	li:nth-child(4) a {
-		background-color: var(--pastel-purple);
-	}
-
-	.icon {
-		inline-size: 1.2em;
-		block-size: 1.2em;
-	}
-
-	.tab-number {
-		display: none;
-
-		@media (width > 768px) {
-		display: inline;
-		font-family: var(--primary-typeface);
-		color: var(--primary-black);
+		@media (width > 600px) {
+			margin-inline-start: calc(-1 * var(--section-spacing));
 		}
 	}
+
+	li{
+		visibility: hidden;
+			/* Shows or hides an element without changing the layout of a document. */
+			/* https://typography-interaction-2627.github.io/topic/box-model/#vs-visibility */
+			/* I want the items in the nav to not be displayed but I still want the space taken up by them to be the same */
+	}
 }
+
 
 section {
 	margin-block-start: var(--section-spacing);
@@ -232,9 +207,17 @@ section {
 
 	&.swanson .section-number {
 		margin-inline-start: 6rem;
+
+		@media (width > 768px) {
+			margin-inline-start: 10rem;
+		}
 	}
 	&.reinfurt .section-number {
 		margin-inline-start: 12rem;
+
+		@media (width > 768px) {
+			margin-inline-start: 20rem;
+		}
 	}
 
 	.divider-title {
@@ -308,7 +291,7 @@ section {
 
 		@media (width > 768px) {
 			a:hover {
-			background-color: var(--pastel-purple);
+			color: var(--primary-blue);
 			}
 		}
 	}
