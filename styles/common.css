@@ -92,8 +92,10 @@ body {
 	padding-inline-start: var(--paragraph-spacing);
 	position: relative;
 	padding-block-start: var(--divider-spacing);
-	border-inline-end: solid rgb(213, 213, 213) 0.1rem;
-	box-shadow:
+
+	@media (width > 768px) {
+		border-inline-end: solid rgb(213, 213, 213) 0.1rem;
+		box-shadow:
 		0.3rem 0 0.2rem -0.2rem rgb(0 0 0 / 15%),
 		0.4rem 0 0 0 var(--background-opt1),
 		0.5rem 0 0 0 rgb(213, 213, 213),
@@ -106,6 +108,7 @@ body {
 			Soft shadow followed by the background line to represent the paper and finally a thin grey line with another shadow (on repeat!).
 			Horizontal offset, vertical offset, blur, spread and colour/opacity
 			when you give a negative spread it tightens the shadow spread so 0.7 -0.2 means the shadow will start from 0.5 where the previous line ends */
+	}
 
 	/* &::before {
 		content: "";
@@ -124,8 +127,6 @@ body {
 			display: block;
 				Makes the holes start further from the margin when on a larger screen
 		} */
-
-
 
 	@media (width > 768px) {
 		/* margin-inline: auto; */
