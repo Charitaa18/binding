@@ -381,6 +381,7 @@ nav {
 
 .toc li {
 	font-size: clamp(var(--content), 2vw , var(--metadata));
+	rotate: -1.5deg;
 }
 
 blockquote p{
