@@ -602,7 +602,7 @@ li.reference {
 	font-family: var(--accent-typeface);
 	margin-block-start: var(--base-spacing-lrg);
 
-	.note1, .note2 {
+	.note1, .note2, .note3 {
 		color: var(--primary-blue);
 		font-size: var(--metadata);
 
@@ -613,10 +613,18 @@ li.reference {
 		&.note2 {
 			rotate: 1deg;
 		}
+
+		&.note3 {
+			rotate: 0deg;
+
+			@media(width > 768px) {
+			margin-inline-start: var(--divider-spacing);
+			}
+		}
 	}
 
 
-	.note-content1, .note-content2{
+	.note-content1, .note-content2, .note-content3{
 		display:flex;
 		flex-direction: column;
 		row-gap: var(--base-spacing);
@@ -632,11 +640,20 @@ li.reference {
 		&.note-content1 {
 			rotate: -1deg;
 		}
+
 		&.note-content2 {
 			rotate: 1deg;
 
 			& p.design {
 				rotate: -1deg;
+			}
+		}
+
+		&.note-content3 {
+			rotate: 2deg;
+
+			@media(width > 768px) {
+			margin-inline-start: var(--divider-spacing);
 			}
 		}
 
@@ -718,6 +735,10 @@ li.reference {
 	&.sticky3, &.wide{
 		rotate: 6deg;
 		margin-inline-start: var(--paragraph-spacing);
+
+		@media (width > 768px) {
+			margin-inline-start: calc(8*var(--divider-spacing));
+		}
 	}
 	p.peel {
 		color: var(--accent-green);

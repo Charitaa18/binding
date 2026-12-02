@@ -74,11 +74,11 @@ mark {
 
 .key-argument {
 
-	.note1, .note2 {
+	.note1, .note2, .note3 {
 		color: var(--primary-orange);
 	}
 
-	.note-content1, .note-content2 {
+	.note-content1, .note-content2, .note-content3 {
 		border: dashed var(--primary-orange) 0.1rem;
 
 		p.design {
