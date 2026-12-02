@@ -92,6 +92,13 @@ body {
 	padding-inline-start: var(--paragraph-spacing);
 	position: relative;
 	padding-block-start: var(--divider-spacing);
+	min-block-size: 100vh;
+	/* margin-block-end: var(--section-spacing); */
+	padding-block-end: var(--section-spacing);
+		/* https://chatgpt.com/g/g-p-6af368ea42748191b4044102d53ff1f5-project-3-binding/c/6b10a485-cc9c-83e9-bf56-741ac54b9d71 */
+		/* Defines the minimum horizontal or vertical size of an element's block, depending on its writing mode. */
+		/* By making it 100vh its whatever height the screen goes to and by giving padding block end instead of margin block end the space is taken up and is still within the box. Margin lies outside */
+
 
 	@media (width > 768px) {
 		border-inline-end: solid rgb(213, 213, 213) 0.1rem;
@@ -510,7 +517,12 @@ mark {
 			/* Transition */
 			/* https://typography-interaction-2627.github.io/topic/advanced-css/#you-need-two-states-to-transition */
 			/* When the screens are wider than 768px the "marks" become transparent and only show up when you hover over each paragraph. */
+
+		@media (prefers-reduced-motion: reduce) {
+			transition: none;
+		}
 	}
+
 
 	@media (width > 768px) {
 		p:hover & {
@@ -728,6 +740,7 @@ li.reference {
 		rotate: -5deg;
 		margin-inline-start: var(--section-spacing);
 	}
+
 	&.sticky2 {
 		rotate: 12deg;
 		margin-inline-start: var(--divider-spacing);
@@ -741,11 +754,22 @@ li.reference {
 			margin-inline-start: calc(8*var(--divider-spacing));
 		}
 	}
+
 	p.peel {
 		color: var(--accent-green);
 		margin-block: var(--paragraph-spacing);
 	}
 }
+
+.sidenote {
+		font-family: var(--heading-typeface);
+		font-size: var(--content);
+		padding: var(--paragraph-spacing);
+		border: dashed var(--primary-green) 0.2rem;
+		border-radius: var(--section-spacing);
+		max-inline-size: var(--page-max-sticky);
+		rotate: 2deg;
+	}
 
 .sticky-stack {
 	--peellength-y: 20rem;
@@ -778,6 +802,10 @@ li.reference {
 		transition-timing-function: ease-out;
 		/* transition-timing-function: steps(2, end); */
 			/* https://typography-interaction-2627.github.io/topic/advanced-css/#you-need-two-states-to-transition */
+
+		@media (prefers-reduced-motion: reduce) {
+			transition: none;
+		}
 	}
 
 	@media (width <= 768px) {
