@@ -49,7 +49,6 @@ mark {
 	@media (width > 768px) {
 		background-color: transparent;
 		transition-duration: 0.2s;
-		/* transition-timing-function: ease-in-out; */
 		transition-timing-function: linear;
 		transition-property: background-color;
 			/* Transition */

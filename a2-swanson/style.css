@@ -59,6 +59,22 @@ P {
 
 mark {
 	background-color: var(--highlight);
+
+		@media (width > 768px) {
+		background-color: transparent;
+		transition-duration: 0.2s;
+		transition-timing-function: linear;
+		transition-property: background-color;
+			/* Transition */
+			/* https://typography-interaction-2627.github.io/topic/advanced-css/#you-need-two-states-to-transition */
+			/* When the screens are wider than 768px the "marks" become transparent and only show up when you hover over each paragraph. */
+	}
+
+	@media (width > 768px) {
+		p:hover & {
+		background-color: var(--highlight);
+		}
+	}
 }
 
 /* #top, .article-link {
