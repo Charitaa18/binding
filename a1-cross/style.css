@@ -49,7 +49,7 @@ nav.articles {
 	a {
 
 		@media (width > 768px) {
-			&:hover {
+			&:hover, &:focus-visible{
 				color: var(--primary-blue);
 			}
 		}

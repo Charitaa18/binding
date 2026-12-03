@@ -205,7 +205,7 @@ P {
 	max-inline-size: 75ch;
 
 	@media (width > 768px) {
-		/* font-size: calc(1.1* var(--content)); */
+		font-size: calc(1.1* var(--content));
 	}
 
 	&.prologue {
@@ -390,6 +390,14 @@ nav {
 	font-size: clamp(var(--content), 2vw , var(--metadata));
 	rotate: -1.5deg;
 }
+
+a:focus-visible {
+		border: solid black 0.2rem;
+		background-color: green;
+	}
+
+	/* -------------------------------------------------------------------------------------CHECK AND CHANGEE */
+
 
 blockquote p{
 	font-weight: var(--regular-wt);
@@ -772,8 +780,9 @@ li.reference {
 	}
 
 .sticky-stack {
-	--peellength-y: 20rem;
-	--peeldistance-y: 18rem;
+	--peellength-y: 21rem;
+	--peeldistance-y: 17rem;
+	--peeldistance-lrg-y:20rem;
 	--peeldistance-x: 24rem;
 	cursor: pointer;
 	display: grid;
@@ -829,6 +838,62 @@ li.reference {
 		&:hover .sticky2 {
 		translate: var(--peeldistance-x) 0;
 		}
+	}
+}
+
+.flashcard {
+	display: grid;
+	margin-block: var(--section-spacing);
+	cursor: pointer;
+	max-inline-size: var(--page-max-sticky);
+	rotate: -3deg;
+
+	transition-delay: 0.5s;
+	transition-duration: 1s;
+	transition-property: flip;
+	transition-timing-function: ease-in-out;
+
+	&:hover {
+		rotate: 3deg;
+	}
+}
+
+.card-front, .card-back {
+	grid-column: 1;
+	grid-row: 1;
+	background-color: var(--accent-pink);
+	border-block-start: solid var(--primary-purple) 0.35rem;
+	box-shadow: 0.2rem 0.2rem 0.2rem rgb(0 0 0 / 25%);
+	padding: var(--paragraph-spacing);
+	padding-block-start: var(--section-spacing);
+	font-family: var(--accent-typeface);
+	display: flex;
+	flex-direction: column;
+	row-gap: var(--base-spacing);
+
+	transition-property: opacity;
+	transition-duration: 0.3s;
+	transition-timing-function: ease-in-out;
+
+	p {
+		margin-block-start: 0;
+	}
+}
+
+.card-front {
+	justify-content: space-between;
+	align-items: center;
+	text-align: center;
+
+	.card-term{
+		font-size: var(--metadata);
+		color: var(--primary-purple);
+	}
+
+	.card-hint {
+		font-size: var(--content);
+		color: var(--accent-red);
+		align-items: flex-end;
 	}
 }
 
