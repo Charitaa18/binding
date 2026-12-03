@@ -45,6 +45,7 @@
 --subheading-xsm: var(--metadata);
 --subheading-sm: var(--text-lrg);
 --subheading-lrg: calc(1.2* var(--subheading-sm));
+--subheading-xlrg: calc(1.5*var(--subheading-sm));
 --heading: var(--text-xlrg);
 --heading-md: calc(1.5*var(--heading));
 --heading-lrg: var(--text-xxlrg);
@@ -167,7 +168,7 @@ h1{
 	span{
 		/* padding-inline: 0.5rem; */
 		font-family: var(--accent-typeface);
-		font-size: clamp(var(--subheading-lrg), 10vw , var(--heading-lrg));
+		font-size: clamp(var(--subheading-xlrg), 10vw , var(--heading-lrg));
 		letter-spacing: 0.1em;
 		display: inline-block;
 		/* so that rotate works on an inline element */
@@ -769,6 +770,22 @@ li.reference {
 	p.peel {
 		color: var(--accent-green);
 		margin-block: var(--paragraph-spacing);
+	}
+}
+
+.takeaway {
+	@media (width > 768px) {
+		display: flex;
+		flex-direction: row;
+		column-gap: var(--section-spacing);
+		justify-content: space-between;
+		align-items: center;
+
+		.sticky3 {
+			flex-shrink: 0;
+				/* https://typography-interaction-2627.github.io/topic/flexbox/#flex-grow-flex-shrink */
+				/* The sticky cant shrink in size, the takeaway line has to wrap instead */
+		}
 	}
 }
 
