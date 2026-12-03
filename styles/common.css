@@ -921,6 +921,7 @@ li.reference {
 	block-size: var(--height-flashcard);
 		/* Fixing the height and width so all the flashcards are equal in size */
 	rotate: -3deg;
+	perspective: 100rem;
 
 	transition-delay: 0.1s;
 	transition-duration: 0.4s;
@@ -929,10 +930,6 @@ li.reference {
 
 	&:hover {
 		rotate: 3deg;
-
-	.card-full {
-		transform: rotateY('180deg');
-		backface-visibility:hidden;
 	}
 }
 
@@ -941,11 +938,32 @@ li.reference {
 
 	&:hover {
 		rotate: -6deg;
-
-	.card-full {
-		transform: rotateY('180deg');
-		}
 	}
+}
+
+.full-card {
+	display:grid;
+	transition-delay: 0.1s;
+	transition-duration: 0.4s;
+	transition-property: transform;
+	transition-timing-function: ease-in-out;
+	transform-style: preserve-3d;
+
+	&:hover{
+		transform: rotateY(180deg);
+	}
+
+			/* to flip the card using transitions */
+				/* https://chatgpt.com/s/t_6b119794b4848191a2e2f426c3ce56a6 */
+				/* https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/transform-style */
+				/* https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/transform-function/rotateY */
+				/* https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/backface-visibility */
+				/* Firstly the transition property for rotate is separate from the one for transform!!
+				perspective is added to the outer most container because that is what actually determines the 3D effect. Lower values = more exaggerated flips!
+				Then the middle container is where all the action is: The part that actually flips. Used preserve3D because it keeps the text the same even as it flips.
+				On hover the card rotates along the Y axis for 180deg
+				Both cards have backface-visibility hidden  so whichever face is turned away is hidden. Otherwise you see the back text in a mirror image
+				Finally the cardback has the transform style 180deg applied to it so it begins already facing away. When the card flips 180deg on hover the front ends up facing away (hidden) and the back ends up at 360deg/or 0deg facing the front! */
 }
 
 .card-front, .card-back {
@@ -960,6 +978,7 @@ li.reference {
 	font-family: var(--accent-typeface);
 	display: flex;
 	flex-direction: column;
+	backface-visibility:hidden;
 
 	p {
 		margin-block-start: 0;
@@ -984,9 +1003,7 @@ li.reference {
 }
 
 .card-back {
-	opacity: 0;
-		/* Initially you only see the front of the card. Then on hover the opacity changes to 1 for the back and 0 for the front. */
-
+	transform: rotateY(180deg);
 	.card-answer {
 		font-family: var(--primary-typeface);
 		color: var(--primary-purple);
