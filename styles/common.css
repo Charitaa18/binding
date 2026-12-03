@@ -579,6 +579,8 @@ li.reference {
 		/* inset-block-start: var(--section-spacing); */
 		background-color: var(--background-opt1);
 		z-index: 2;
+		margin-inline: calc(-1* var(--section-spacing));
+		padding-inline-start: var(--section-spacing);
 	}
 
 	.section-number {
@@ -759,7 +761,8 @@ li.reference {
 		margin-inline-start: var(--paragraph-spacing);
 
 		@media (width > 768px) {
-			margin-inline-start: calc(8*var(--divider-spacing));
+			/* margin-inline-start: calc(8*var(--divider-spacing)); */
+			margin-inline-start: auto;
 		}
 	}
 
