@@ -287,11 +287,31 @@ nav {
 
 
 	details {
+		position: relative;
 		background-color: var(--accent-pink);
 		margin-block-start: var(--section-spacing);
 		padding: var(--paragraph-spacing);
 		font-family: var(--accent-typeface);
 		font-size: var(--references);
+
+		&::after {
+			content: "";
+			position: absolute;
+			inset-block-start: -1.5rem;
+			inset-inline-end: var(--section-spacing);
+			inline-size: 4rem;
+			block-size: 3.5rem;
+			background-image: url("images/paperclip.svg");
+			background-repeat: no-repeat;
+			background-position: center;
+			background-size: contain;
+			rotate: -48deg;
+				/* https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types#svg_scalable_vector_graphics */
+				/* SVG code created in Chat */
+				/* https://chatgpt.com/s/t_6b11bf6e99548191bd65aa9e118f64cd */
+				/* https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/background-size */
+				/* contain: Scales the image as large as possible within its container without cropping or stretching the image.*/
+		}
 
 		@media (width> 768px) {
 			font-size: calc(1.5*var(--content));
