@@ -120,7 +120,7 @@ body {
 
 		padding-inline: var(--section-spacing);
 		padding-block-start: var(--paragraph-spacing);
-			/* Reducing padding from section spacing to paragraph. So that the extra space for the holes on top of the screen goes away on larger screens */
+			/* Reducing padding from divider spacing to paragraph. So that the extra space for the holes on top of the screen goes away on larger screens */
 		max-inline-size: clamp(35rem, 90vw , var(--page-max-laptop));
 			/* Range of values between a defined minimum bound and a maximum bound. */
 			/* https://typography-interaction-2627.github.io/topic/responsive/#clamp */
@@ -338,7 +338,6 @@ nav {
 
 			@media (width> 768px) {
 			font-size: calc(1.5*var(--content));
-			cursor: pointer;
 			}
 		}
 
@@ -627,7 +626,6 @@ li.reference {
 		}
 
 		&.note3 {
-			rotate: 0deg;
 
 			@media(width > 768px) {
 			margin-inline-start: var(--divider-spacing);
@@ -646,7 +644,6 @@ li.reference {
 		border-radius: 1rem;
 		font-size: var(--content);
 		max-inline-size: var(--page-max-keyargument);
-		rotate: -1deg;
 		margin-block-end: var(--base-spacing-lrg);
 
 		&.note-content1 {
@@ -848,8 +845,7 @@ li.reference {
 			translate: 0 var(--peeldistance-lrg-y);
 				/* https://typography-interaction-2627.github.io/topic/advanced-css/#individual-properties */
 				/* https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/translate */
-				/* First 0 because I don't want it to move sideways and Slightly lesser than (--peellenth) because I want some overlap */
-			/* rotate: 7deg; */
+				/* First 0 because I don't want it to move sideways(x axis) and Slightly lesser than (--peelspace) because I want some overlap */
 		}
 
 		&:hover .sticky2.wide {
