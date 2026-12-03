@@ -140,12 +140,12 @@ body {
 		/* margin-inline: auto; */
 		padding-inline: var(--section-spacing);
 		padding-block-start: var(--paragraph-spacing);
-		/* So that the extra space for the holes goes away */
+			/* Reducing padding from section spacing to paragraph. So that the extra space for the holes on top of the screen goes away on larger screens */
 		max-inline-size: clamp(35rem, 90vw , var(--page-max-laptop));
 			/* Range of values between a defined minimum bound and a maximum bound. */
 			/* https://typography-interaction-2627.github.io/topic/responsive/#clamp */
 			/* setting the min, preferred value and max width of the screen respectively when the screen width goes over 768px */
-		/* border-block-start: solid var(--accent-red) 0.2rem; */
+
 	}
 
 	@media (width > 1200px) {
@@ -169,17 +169,14 @@ h1{
 	margin-block-end: var(--paragraph-spacing);
 	text-transform: uppercase;
 	line-height: var(--tight);
-
-	/* @media (width > 600px) { */
-		font-size: clamp(var(--subheading-lrg), 10vw , var(--heading-md));
+	font-size: clamp(var(--subheading-lrg), 10vw , var(--heading-md));
 
 	span{
-		/* padding-inline: 0.5rem; */
 		font-family: var(--accent-typeface);
 		font-size: clamp(var(--subheading-xlrg), 10vw , var(--heading-lrg));
 		letter-spacing: 0.1em;
 		display: inline-block;
-		/* so that rotate works on an inline element */
+			/* so that rotate works on an inline element */
 		rotate: -2deg;
 	}
 }
@@ -234,7 +231,7 @@ nav.articles {
 		padding-inline-start: var(--base-spacing);
 		margin-block-start: 0;
 		margin-block-end: 0;
-		/* top red margin */
+		/* top red margin (horizontal one) */
 		/* Removing the same amount of space given to the entire body by using negative paragraph spacing so the red line extends till the end */
 		margin-inline: calc(-1 * var(--paragraph-spacing));
 		border-block-end: solid var(--accent-red) 0.2rem;
@@ -405,17 +402,15 @@ nav {
 a:focus-visible {
 		border: solid black 0.2rem;
 		background-color: rgb(62, 199, 82);
+			/* added for accessibility */
+			/* https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:focus-visible */
 	}
-
-	/* -------------------------------------------------------------------------------------CHECK AND CHANGEE */
 
 
 blockquote p{
 	font-weight: var(--regular-wt);
 	margin-inline-start: var(--base-spacing);
 	color: var(--primary-grey);
-	/* border-left: solid 0.1rem var(--primary-grey); */
-	/* padding-inline-start: var(--base-spacing); */
 
 	mark {
 		font-weight: var(--regular-wt);
@@ -476,7 +471,6 @@ a {
 		padding: var(--paragraph-spacing);
 		font-size: clamp(var(--references), 1.5vw, var(--content));
 		margin-block-start: var(--section-spacing);
-		/* border: 0.4rem dotted var(--primary-blue); */
 	}
 }
 
@@ -503,7 +497,6 @@ strong {
 sup {
 
 	font-weight: var(--regular-wt);
-	/* font-size: var(--text-xsml); */
 	font-size: 0.5em;
 	vertical-align: super;
 }
@@ -511,7 +504,7 @@ sup {
 time {
 
 	font-family: var(--primary-typeface);
-	font-size: clamp(var(--text-sm), 1.5vw , var(--metadata));
+	font-size: clamp(var(--text-sml), 1.5vw , var(--metadata));
 
 }
 
@@ -520,7 +513,6 @@ aside {
 		font-size: var(--content);
 
 		@media (width > 768px) {
-			/* font-size: var(--content-lrg); */
 			line-height: var(--relaxed);
 		}
 	}
