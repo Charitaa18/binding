@@ -725,6 +725,7 @@ li.reference {
 	}
 }
 
+/* | STICKY NOTES |*/
 .sticky-note {
 	display: flex;
 	flex-direction: column;
@@ -798,7 +799,7 @@ li.reference {
 		align-self: flex-end;
 	}
 }
-
+/* | TAKEAWAY + STICKIES |*/
 .takeaway {
 	@media (width > 768px) {
 		display: flex;
@@ -838,6 +839,7 @@ li.reference {
 	}
 }
 
+/* | STICKY STACKS |*/
 .sticky-stack {
 	--peelspace-y:24rem;
 	--peeldistance-y: 16rem;
@@ -908,27 +910,42 @@ li.reference {
 	}
 }
 
+/* | FLASHCARDS |*/
 .flashcard {
+	--height-flashcard: 18rem;
+	--width-flashcard: 22rem;
 	display: grid;
 	margin-block: var(--section-spacing);
 	cursor: pointer;
-	max-inline-size: var(--page-max-sticky);
+	inline-size: var(--width-flashcard);
+	block-size: var(--height-flashcard);
+		/* Fixing the height and width so all the flashcards are equal in size */
 	rotate: -3deg;
 
-	transition-delay: 0.5s;
-	transition-duration: 1s;
-	transition-property: flip;
+	transition-delay: 0.1s;
+	transition-duration: 0.4s;
+	transition-property: rotate;
 	transition-timing-function: ease-in-out;
 
 	&:hover {
 		rotate: 3deg;
+
+		.card-front {
+			opacity: 0;
+				/* Question on the flashcard */
+		}
+		.card-back {
+			opacity: 1;
+				/* The actual content */
+		}
 	}
 }
 
 .card-front, .card-back {
 	grid-column: 1;
 	grid-row: 1;
-	background-color: var(--accent-pink);
+		/* The front and the back of the card are put in the same spot on the grid so that they overlap */
+	background-color: rgb(234, 228, 238);
 	border-block-start: solid var(--primary-purple) 0.35rem;
 	box-shadow: 0.2rem 0.2rem 0.2rem rgb(0 0 0 / 25%);
 	padding: var(--paragraph-spacing);
@@ -936,11 +953,6 @@ li.reference {
 	font-family: var(--accent-typeface);
 	display: flex;
 	flex-direction: column;
-	row-gap: var(--base-spacing);
-
-	transition-property: opacity;
-	transition-duration: 0.3s;
-	transition-timing-function: ease-in-out;
 
 	p {
 		margin-block-start: 0;
@@ -952,8 +964,8 @@ li.reference {
 	align-items: center;
 	text-align: center;
 
-	.card-term{
-		font-size: var(--metadata);
+	.card-question{
+		font-size: var(--content-lrg);
 		color: var(--primary-purple);
 	}
 
@@ -964,6 +976,18 @@ li.reference {
 	}
 }
 
+.card-back {
+	opacity: 0;
+		/* Initially you only see the front of the card. Then on hover the opacity changes to 1 for the back and 0 for the front. */
+
+	.card-answer {
+		font-family: var(--primary-typeface);
+		color: var(--primary-purple);
+		text-decoration: double underline;
+	}
+}
+
+/* | BINDING HOLES |*/
 .holes {
 	--holesgap: 15rem;
 	position: absolute;
