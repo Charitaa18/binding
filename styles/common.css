@@ -911,7 +911,7 @@ li.reference {
 }
 
 /* | FLASHCARDS |*/
-.flashcard {
+.flashcard, .flashcard2 {
 	--height-flashcard: 18rem;
 	--width-flashcard: 22rem;
 	display: grid;
@@ -940,6 +940,26 @@ li.reference {
 		}
 	}
 }
+
+.flashcard2 {
+	rotate: 6deg;
+
+	&:hover {
+		rotate: -6deg;
+
+	.card-front {
+		opacity: 0;
+			/* Question on the flashcard */
+	}
+	.card-back {
+		opacity: 1;
+			/* The actual content */
+		}
+	}
+
+}
+
+
 
 .card-front, .card-back {
 	grid-column: 1;
