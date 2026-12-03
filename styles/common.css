@@ -911,6 +911,13 @@ li.reference {
 }
 
 /* | FLASHCARDS |*/
+.flashmob {
+	display: flex;
+	flex-direction: row;
+	column-gap: var(--divider-spacing);
+	flex-wrap: wrap;
+}
+
 .flashcard, .flashcard2 {
 	--height-flashcard: 18rem;
 	--width-flashcard: 22rem;
