@@ -334,6 +334,7 @@ nav {
 	flex-direction: row;
 	justify-content: space-between;
 	align-items: center;
+	cursor: pointer;
 	}
 
 		.triangle {
@@ -361,6 +362,7 @@ nav {
 
 			@media (width> 768px) {
 			font-size: calc(1.5*var(--content));
+			cursor: pointer;
 			}
 		}
 
@@ -423,10 +425,15 @@ blockquote p{
 
 ul {
 	list-style-type: disc;
-	/* font-size: clamp(var(--content), 1.5vw , var(--metadata)); */
 	font-size: var(--content);
 	list-style-position: outside;
 	padding-inline-start: 1.3rem;
+		/* By setting the list style position outside the text doesnt wrap below the bullet, instead it's in line with the first letter.
+		Then by giving a padding inline the list is flushed with the rest of the text. */
+
+	@media (width > 768px) {
+	font-size: calc(1.1* var(--content));
+	}
 	/* text-indent: -0.5rem; */
 		/* Sets the length of empty space (indentation) */
 		/* https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/text-indent */
@@ -833,23 +840,22 @@ li.reference {
 }
 
 .sticky-stack {
-	--peellength-y: 21rem;
+	--peelspace-y:24rem;
 	--peeldistance-y: 16rem;
-	--peellength-lrg-y:24rem;
 	--peeldistance-lrg-y:21rem;
 	--peeldistance-x: 24rem;
 	cursor: pointer;
 	display: grid;
-	/* align-items: center; */
 	align-items: stretch;
 		/* https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/align-items */
+		/* To make the sticky notes the same size. Without it there's a slight difference in size */
 
 	.sticky-note {
 		grid-column: 1;
 		grid-row: 1;
 			/* puts the notes in the same row and column */
 		margin-inline-start: var(--paragraph-spacing);
-		margin-block-end: var(--peellength-lrg-y);
+		margin-block-end: var(--peelspace-y);
 			/* Leaves enough space for the sticky to move down into  */
 	}
 
