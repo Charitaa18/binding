@@ -39,6 +39,7 @@
 /* TEXTTYPE */
 --references: var(--text-xsml);
 --content: var(--text-sml);
+--content-laptop: calc(1.1 * var(--content));
 --content-lrg: var(--text-md);
 --metadata: calc(1.3*var(--text-md));
 --subheading-xsm: var(--metadata);
@@ -77,6 +78,9 @@
 --page-max-keyargument: 45rem;
 --page-max-phone: 50rem;
 --page-max-laptop:65rem;
+/* BORDER WIDTH */
+--border-thin: 0.1rem;
+--border-thick: 0.2rem;
 }
 
 body {
@@ -87,7 +91,7 @@ body {
 	font-weight: var(--regular-wt);
 	line-height: var(--relaxed);
 	margin-inline: var(--paragraph-spacing);
-	border-inline-start: solid var(--accent-red) 0.2rem;
+	border-inline-start: solid var(--accent-red) var(--border-thick);
 	padding-inline-start: var(--paragraph-spacing);
 	position: relative;
 	padding-block-start: var(--divider-spacing);
@@ -99,7 +103,7 @@ body {
 
 
 	@media (width > 768px) {
-		border-inline-end: solid rgb(213, 213, 213) 0.1rem;
+		border-inline-end: solid rgb(213, 213, 213) var(--border-thin);
 		box-shadow:
 		0.3rem 0 0.2rem -0.2rem rgb(0 0 0 / 15%),
 		0.4rem 0 0 0 var(--background-opt1),
@@ -186,7 +190,7 @@ P {
 	max-inline-size: 75ch;
 
 	@media (width > 768px) {
-		font-size: calc(1.1* var(--content));
+		font-size: var(--content-laptop);
 	}
 
 	&.prologue {
@@ -209,7 +213,7 @@ nav.articles {
 		/* top red margin (horizontal one) */
 		/* Removing the same amount of space given to the entire body by using negative paragraph spacing so the red line extends till the end */
 		margin-inline: calc(-1 * var(--paragraph-spacing));
-		border-block-end: solid var(--accent-red) 0.2rem;
+		border-block-end: solid var(--accent-red) var(--border-thick);
 
 		@media (width > 768px) {
 			padding-inline-start: var(--section-spacing);
@@ -345,7 +349,7 @@ nav {
 	ol.toc {
 		background-color: var(--primary-white);
 		padding: var(--paragraph-spacing);
-		border: solid rgb(206, 206, 206) 0.1rem;
+		border: solid rgb(206, 206, 206) var(--border-thin);
 		box-shadow: 0 0.2rem 0.4rem rgb(0 0 0/20%);
 		position: relative;
 		margin-block-start: var(--section-spacing);
@@ -375,7 +379,7 @@ nav {
 }
 
 a:focus-visible {
-		border: solid black 0.2rem;
+		border: solid black var(--border-thick);
 		background-color: rgb(62, 199, 82);
 			/* added for accessibility */
 			/* https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:focus-visible */
@@ -402,7 +406,7 @@ ul {
 		Then by giving a padding inline the list is flushed with the rest of the text. */
 
 	@media (width > 768px) {
-	font-size: calc(1.1* var(--content));
+	font-size: var(--content-laptop);
 	}
 	/* text-indent: -0.5rem; */
 		/* Sets the length of empty space (indentation) */
@@ -497,8 +501,8 @@ mark {
 	color: var(--primary-black);
 	font-weight: var(--regular-wt);
 	background-color: var(--highlight);
-	padding-inline: 0.1rem;
-	border-radius: 0.2rem;
+	padding-inline: var(--border-thin);
+	border-radius: var(--border-thick);
 	/* filter: blur(0.2em) */
 		/* https://typography-interaction-2627.github.io/topic/advanced-css/#filter */
 		/* Is there a way to blur the mark without blurring the text */
@@ -538,7 +542,7 @@ mark {
 	margin-block-end: var(--section-spacing);
 	text-decoration: none;
 	font-size: clamp(var(--references), 1.5vw, var(--content));
-	/* border: 0.2rem dashed var(--primary-blue); */
+	/* border: var(--border-thick) dashed var(--primary-blue); */
 }
 
 span.author {
@@ -584,7 +588,7 @@ li.reference {
 			/* To avoid the circle changing shape as the screen gets responsive and not take up the width of the container */
 		color: var(--primary-green);
 		font-family: var(--heading-typeface);
-		border: solid black 0.2rem;
+		border: solid black var(--border-thick);
 		/* border-radius: 50% ; */
 		border-radius: 55% 44% 47% 51% / 49% 46% 42% 52%;
 			/* property rounds the corners of an element's outer border edge */
@@ -638,7 +642,7 @@ li.reference {
 		row-gap: var(--base-spacing);
 		padding-inline: var(--paragraph-spacing);
 		padding-block:var(--paragraph-spacing);
-		border: dashed var(--primary-blue) 0.1rem;
+		border: dashed var(--primary-blue) var(--border-thin);
 		border-radius: 1rem;
 		font-size: var(--content);
 		max-inline-size: var(--page-max-keyargument);
@@ -677,7 +681,7 @@ li.reference {
 			font-size: var(--references);
 			font-family: var(--heading-typeface);
 			color: var(--primary-green);
-			border: solid var(--primary-green) 0.1rem;
+			border: solid var(--primary-green) var(--border-thin);
 			border-radius: 50%;
 			padding: var(--base-spacing);
 			white-space: nowrap;
@@ -794,7 +798,7 @@ li.reference {
 		font-family: var(--heading-typeface);
 		font-size: var(--content);
 		padding: var(--paragraph-spacing);
-		border: dashed var(--primary-green) 0.2rem;
+		border: dashed var(--primary-green) var(--border-thick);
 		border-radius: var(--section-spacing);
 		rotate: 2deg;
 	}
@@ -924,6 +928,7 @@ li.reference {
 			/* to flip the card using transitions */
 				/* https://chatgpt.com/s/t_6b119794b4848191a2e2f426c3ce56a6 */
 				/* https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/transform-style */
+				/* https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/transform-origin */
 				/* https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/transform-function/rotateY */
 				/* https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/backface-visibility */
 				/* Firstly the transition property for rotate is separate from the one for transform!!
