@@ -75,7 +75,7 @@
 --circle-padding: 0.25rem;
 /* MAXSIZE */
 --page-max-sticky: 20rem;
---page-max-stickywide: 30rem;
+--page-max-stickywide: 28rem;
 --page-max-keyargument: 45rem;
 --page-max-phone: 50rem;
 --page-max-laptop:65rem;
@@ -757,7 +757,7 @@ li.reference {
 		margin-inline-start: var(--divider-spacing);
 	}
 
-	&.sticky3, &.wide{
+	&.sticky3{
 		rotate: 6deg;
 		margin-inline-start: var(--paragraph-spacing);
 
@@ -765,6 +765,10 @@ li.reference {
 			/* margin-inline-start: calc(8*var(--divider-spacing)); */
 			margin-inline-start: auto;
 		}
+	}
+
+	&.wide {
+		max-inline-size: var(--page-max-stickywide);
 	}
 
 	p.peel {
