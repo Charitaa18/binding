@@ -1,10 +1,6 @@
 :root {
 /* BACKGROUND */
 --background-opt1: rgb(239, 239, 239);
---background-opt2: linear-gradient(to bottom,rgb(180, 180, 180)5%, rgb(180, 180, 180) 5%, rgb(107, 111, 143) 70%, rgb(146, 173, 178));
-	/* Positioning color stops with liner gradient */
-	/* https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Images/Using_gradients */
-	/* You can choose the direction of the gradient and also the percentage of space taken up by each colour.  */
 /* COLOURS */
 --primary-black: rgb(0, 0, 0);
 --primary-white: rgb(243, 243, 243);
@@ -26,7 +22,6 @@
 /* TYPEFACE */
 --heading-typeface:'architects daughter',sans-serif;
 --primary-typeface:'Be Vietnam Pro',sans-serif;
---metadata-typeface:var(--primary-typeface);
 --accent-typeface:'Architects Daughter', cursive;
 /* TEXTSIZES */
 --basetext:0.5rem;
@@ -443,7 +438,6 @@ a {
 	}
 	&.article-link {
 		font-family: var(--accent-typeface);
-		/* font-size: var(--references); */
 		text-decoration: underline;
 		display: block;
 		padding: var(--paragraph-spacing);
@@ -513,7 +507,6 @@ mark {
 		}
 		background-color: transparent;
 		transition-duration: 0.2s;
-		/* transition-timing-function: ease-in-out; */
 		transition-timing-function: linear;
 		transition-property: background-color;
 			/* Transition */
@@ -536,12 +529,10 @@ mark {
 	font-family: var(--accent-typeface);
 	font-size: var(--references);
 	padding: var(--paragraph-spacing);
-	/* border-radius: 2rem; */
 	margin-block-start: var(--paragraph-spacing);
 	margin-block-end: var(--section-spacing);
 	text-decoration: none;
 	font-size: clamp(var(--references), 1.5vw, var(--content));
-	/* border: var(--border-thick) dashed var(--primary-blue); */
 }
 
 span.author {
@@ -564,7 +555,6 @@ li.reference {
 	@media (width > 768px) {
 		position: sticky;
 		inset: 0;
-		/* inset-block-start: var(--section-spacing); */
 		background-color: var(--background-opt1);
 		z-index: 2;
 		margin-inline: calc(-1* var(--section-spacing));
