@@ -140,7 +140,7 @@ body {
 		padding-inline: var(--section-spacing);
 		padding-block-start: var(--paragraph-spacing);
 		/* So that the extra space for the holes goes away */
-		max-inline-size: clamp(40rem, 90vw , var(--page-max-laptop));
+		max-inline-size: clamp(35rem, 90vw , var(--page-max-laptop));
 			/* Range of values between a defined minimum bound and a maximum bound. */
 			/* https://typography-interaction-2627.github.io/topic/responsive/#clamp */
 			/* setting the min, preferred value and max width of the screen respectively when the screen width goes over 768px */
