@@ -930,14 +930,9 @@ li.reference {
 	&:hover {
 		rotate: 3deg;
 
-		.card-front {
-			opacity: 0;
-				/* Question on the flashcard */
-		}
-		.card-back {
-			opacity: 1;
-				/* The actual content */
-		}
+	.card-full {
+		transform: rotateY('180deg');
+		backface-visibility:hidden;
 	}
 }
 
@@ -947,19 +942,11 @@ li.reference {
 	&:hover {
 		rotate: -6deg;
 
-	.card-front {
-		opacity: 0;
-			/* Question on the flashcard */
-	}
-	.card-back {
-		opacity: 1;
-			/* The actual content */
+	.card-full {
+		transform: rotateY('180deg');
 		}
 	}
-
 }
-
-
 
 .card-front, .card-back {
 	grid-column: 1;
@@ -1063,6 +1050,97 @@ li.reference {
 		}
 	}
 }
+
+
+
+
+/* | FLASHCARDS ATTEMPT 1 |*/
+
+/* .flashcard, .flashcard2 {
+	--height-flashcard: 18rem;
+	--width-flashcard: 22rem;
+	display: grid;
+	margin-block: var(--section-spacing);
+	cursor: pointer;
+	inline-size: var(--width-flashcard);
+	block-size: var(--height-flashcard);
+	rotate: -3deg;
+
+	transition-delay: 0.1s;
+	transition-duration: 0.4s;
+	transition-property: rotate;
+	transition-timing-function: ease-in-out;
+
+	&:hover {
+		rotate: 3deg;
+
+		.card-front {
+			opacity: 0;
+		}
+		.card-back {
+			opacity: 1;
+		}
+	}
+}
+
+.flashcard2 {
+	rotate: 6deg;
+
+	&:hover {
+		rotate: -6deg;
+
+	.card-front {
+		opacity: 0;
+	}
+	.card-back {
+		opacity: 1;
+		}
+	}
+}
+
+.card-front, .card-back {
+	grid-column: 1;
+	grid-row: 1;
+	background-color: rgb(234, 228, 238);
+	border-block-start: solid var(--primary-purple) 0.35rem;
+	box-shadow: 0.2rem 0.2rem 0.2rem rgb(0 0 0 / 25%);
+	padding: var(--paragraph-spacing);
+	padding-block-start: var(--section-spacing);
+	font-family: var(--accent-typeface);
+	display: flex;
+	flex-direction: column;
+
+	p {
+		margin-block-start: 0;
+	}
+}
+
+.card-front {
+	justify-content: space-between;
+	align-items: center;
+	text-align: center;
+
+	.card-question{
+		font-size: var(--content-lrg);
+		color: var(--primary-purple);
+	}
+
+	.card-hint {
+		font-size: var(--content);
+		color: var(--accent-red);
+		align-items: flex-end;
+	}
+}
+
+.card-back {
+	opacity: 0;
+
+	.card-answer {
+		font-family: var(--primary-typeface);
+		color: var(--primary-purple);
+		text-decoration: double underline;
+	}
+} */
 
 /* Page turning article attempt */
 /* article {
