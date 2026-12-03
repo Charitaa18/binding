@@ -404,7 +404,7 @@ nav {
 
 a:focus-visible {
 		border: solid black 0.2rem;
-		background-color: green;
+		background-color: rgb(62, 199, 82);
 	}
 
 	/* -------------------------------------------------------------------------------------CHECK AND CHANGEE */
@@ -788,6 +788,7 @@ li.reference {
 
 	&.wide {
 		max-inline-size: var(--page-max-stickywide);
+		margin-block: var(--divider-spacing);
 	}
 
 	p.peel {
@@ -803,14 +804,13 @@ li.reference {
 		display: flex;
 		flex-direction: row;
 		column-gap: var(--section-spacing);
-		justify-content: space-between;
 		align-items: center;
 
 		.sticky3 {
 			flex-shrink: 0;
-			margin-inline-end: var(--divider-spacing);
 				/* https://typography-interaction-2627.github.io/topic/flexbox/#flex-grow-flex-shrink */
 				/* The sticky cant shrink in size, the takeaway line has to wrap instead */
+			margin-inline-start: 0;
 		}
 	}
 }
@@ -821,7 +821,6 @@ li.reference {
 		padding: var(--paragraph-spacing);
 		border: dashed var(--primary-green) 0.2rem;
 		border-radius: var(--section-spacing);
-		max-inline-size: var(--page-max-sticky);
 		rotate: 2deg;
 	}
 
@@ -834,7 +833,7 @@ li.reference {
 
 	.sidenote-accent{
 		display: block;
-		max-inline-size: 45ch;
+		max-inline-size: 25ch;
 		margin-block: var(--paragraph-spacing);
 	}
 }
@@ -896,7 +895,11 @@ li.reference {
 			/* grid-column: 1;
 			grid-row: 1; */
 			margin-inline-start: var(--section-spacing);
-			margin-block-end: var(--paragraph-spacing);
+			margin-block-end: var(--section-spacing);
+		}
+
+		.wide {
+			margin-block-end: var(--divider-spacing);
 		}
 
 		&:hover .sticky2 {
