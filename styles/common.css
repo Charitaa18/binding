@@ -15,10 +15,11 @@
 --pastel-purple: rgba(180, 163, 234, 0.808);
 --accent2:rgb(226, 179, 10);
 --accent-red: rgb(192, 45, 45);
---accent-pink:rgb(244, 228, 228);
+--accent-pink:rgb(239, 216, 216);
 --accent-green: rgb(52, 195, 52);
 --stickynote:rgb(234, 198, 159);
 --highlight: rgb(239, 234, 197);
+--greyshadow: rgb(213, 213, 213);
 /* TYPEFACE */
 --heading-typeface:'architects daughter',sans-serif;
 --primary-typeface:'Be Vietnam Pro',sans-serif;
@@ -98,14 +99,14 @@ body {
 
 
 	@media (width > 768px) {
-		border-inline-end: solid rgb(213, 213, 213) var(--border-thin);
+		border-inline-end: solid var(--greyshadow) var(--border-thin);
 		box-shadow:
 		0.3rem 0 0.2rem -0.2rem rgb(0 0 0 / 15%),
 		0.4rem 0 0 0 var(--background-opt1),
-		0.5rem 0 0 0 rgb(213, 213, 213),
+		0.5rem 0 0 0 var(--greyshadow),
 		0.7rem 0 0.2rem -0.2rem rgb(0 0 0 / 15%),
 		0.9rem 0 0 0 var(--background-opt1),
-		1.0rem 0 0 0 rgb(213, 213, 213),
+		1.0rem 0 0 0 var(--greyshadow),
 		1.4rem 0 0.6rem -0.4rem rgba(68, 68, 68, 0.25);
 			/* https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/box-shadow
 			https://chatgpt.com/s/t_6b0f32c8049c81918a536b6d29b1021f
@@ -514,8 +515,8 @@ mark {
 	color: var(--primary-black);
 	font-weight: var(--regular-wt);
 	background-color: var(--highlight);
-	padding-inline: var(--border-thin);
-	border-radius: var(--border-thick);
+	padding-inline: 0.1rem;
+	border-radius: 0.2rem;
 	/* filter: blur(0.2em) */
 		/* https://typography-interaction-2627.github.io/topic/advanced-css/#filter */
 		/* Is there a way to blur the mark without blurring the text */

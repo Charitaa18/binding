@@ -10,18 +10,20 @@
 --primary-white: rgb(243, 243, 243);
 --primary-blue: rgb(0, 134, 146);
 --primary-green:rgb(1, 199, 126);
---primary-purple:rgb(101, 66, 227);
---primary-grey:rgb(39, 38, 42);
+--primary-purple:rgb(110, 79, 221);
+--primary-grey:rgb(42, 41, 43);
+--primary-orange: rgb(214, 97, 24);
 --pastel-blue:rgb(161, 232, 236);
 --pastel-yellow:rgb(234, 227, 159);
---pastel-green:rgb(202, 239, 197);
---pastel-purple: rgb(179, 163, 234);
---accent2:rgb(226, 177, 0);
+--pastel-green:rgb(210, 241, 206);
+--pastel-purple: rgba(180, 163, 234, 0.808);
+--accent2:rgb(226, 179, 10);
 --accent-red: rgb(192, 45, 45);
---accent-pink:rgb(242, 232, 232);
-/* --accent-green: rgb(52, 195, 52); */
---stickynote:rgb(234, 227, 159);
---highlight: rgb(202, 239, 197);
+--accent-pink:rgb(244, 228, 228);
+--accent-green: rgb(52, 195, 52);
+--stickynote:rgb(234, 198, 159);
+--highlight: rgb(239, 234, 197);
+--greyshadow: rgb(213, 213, 213);
 /* TYPEFACE */
 --heading-typeface:'architects daughter',sans-serif;
 --primary-typeface:'Be Vietnam Pro',sans-serif;
@@ -38,6 +40,7 @@
 /* TEXTTYPE */
 --references: var(--text-xsml);
 --content: var(--text-sml);
+--content-laptop: calc(1.1 * var(--content));
 --content-lrg: var(--text-md);
 --metadata: calc(1.3*var(--text-md));
 --subheading-xsm: var(--metadata);
@@ -52,12 +55,13 @@
 --open:1.8;
 --loose: 2;
 /* WEIGHT */
---base-weight:100;
---thin-wt: calc(1.5*var(--base-weight));
---regular-wt: calc(1.5*var(--thin-wt));
---semibold-wt: calc(1.5*var(--regular-wt));
---bold-wt: calc(1.5*var(--semibold-wt));
---extrabold-wt: calc(1.5*var(--bold-wt));
+--base-wt:100;
+--thin-wt: var(--base-wt);
+--light-wt: calc(2*var(--base-wt));
+--regular-wt: calc(3*var(--base-wt));
+--semibold-wt: calc(4*var(--base-wt));
+--bold-wt: calc(6*var(--base-wt));
+--extrabold-wt: calc(8*var(--base-wt));
 /* SPACING */
 --base-spacing: var(--basetext);
 --base-spacing-lrg: calc(1.5*var(--base-spacing));
@@ -126,7 +130,7 @@ P {
 	color: var(--primary-black);
 	font-weight: var(--semibold-wt);
 	line-height: var(--relaxed);
-	font-size: clamp(var(--content), 2vw, calc(1.1 * var(--content)));
+	font-size: clamp(var(--content), 2vw, var(--content-laptop));
 
 	&.theme {
 		color: var(--accent-red);
@@ -141,7 +145,7 @@ nav.articles {
 	ol {
 	border-block-end: solid var(--accent-red) 0.2rem;
 
-		@media (width > 600px) {
+		@media (width > 768px) {
 			margin-inline-start: calc(-1 * var(--section-spacing));
 		}
 	}
@@ -162,17 +166,6 @@ section {
 .combining {
 	margin-block-start: var(--divider-spacing);
 	padding-block-end: var(--divider-spacing);
-}
-
-.reading-cross {
-	background-color: var(--highlight);
-}
-
-.reading-swanson {
-	background-color: var(--stickynote);
-}
-.reading-reinfurt {
-	background-color: var(--pastel-purple);
 }
 
 .divider {
