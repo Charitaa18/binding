@@ -28,7 +28,6 @@
 --primary-typeface:'Be Vietnam Pro',sans-serif;
 --metadata-typeface:var(--primary-typeface);
 --accent-typeface:'Architects Daughter', cursive;
---accent-typeface2:'Annie Use Your Telescope', cursive;
 /* TEXTSIZES */
 --basetext:0.5rem;
 --text-xsml: calc(1.8*var(--basetext));
@@ -72,7 +71,6 @@
 --content-indent: var(--paragraph-spacing);
 /* CIRCLE */
 --circle-size: 1.7em;
---circle-padding: 0.25rem;
 /* MAXSIZE */
 --page-max-sticky: 20rem;
 --page-max-stickywide: 28rem;
@@ -94,7 +92,6 @@ body {
 	position: relative;
 	padding-block-start: var(--divider-spacing);
 	min-block-size: 100vh;
-	/* margin-block-end: var(--section-spacing); */
 	padding-block-end: var(--section-spacing);
 		/* https://chatgpt.com/g/g-p-6af368ea42748191b4044102d53ff1f5-project-3-binding/c/6b10a485-cc9c-83e9-bf56-741ac54b9d71 */
 		/* Defines the minimum horizontal or vertical size of an element's block, depending on its writing mode. */
@@ -116,28 +113,7 @@ body {
 			Soft shadow followed by the background line to represent the paper and finally a thin grey line with another shadow (on repeat!).
 			Horizontal offset, vertical offset, blur, spread and colour/opacity
 			when you give a negative spread it tightens the shadow spread so 0.7 -0.2 means the shadow will start from 0.5 where the previous line ends */
-	}
 
-	/* &::before {
-		content: "";
-		display: none; */
-
-		/* @media (width > 768px) {
-			inset-inline-start: -4rem;
-			position: absolute;
-			inset-block-start: 0;
-			inset-block-end: 0;
-			inline-size: var(--paragraph-spacing);
-			background-image: url("images/fighole3.png");
-			background-repeat: repeat;
-			https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/background-repeat
-			background-size: 100%;
-			display: block;
-				Makes the holes start further from the margin when on a larger screen
-		} */
-
-	@media (width > 768px) {
-		/* margin-inline: auto; */
 		padding-inline: var(--section-spacing);
 		padding-block-start: var(--paragraph-spacing);
 			/* Reducing padding from section spacing to paragraph. So that the extra space for the holes on top of the screen goes away on larger screens */
@@ -145,7 +121,6 @@ body {
 			/* Range of values between a defined minimum bound and a maximum bound. */
 			/* https://typography-interaction-2627.github.io/topic/responsive/#clamp */
 			/* setting the min, preferred value and max width of the screen respectively when the screen width goes over 768px */
-
 	}
 
 	@media (width > 1200px) {
@@ -787,7 +762,6 @@ li.reference {
 	p.peel {
 		color: var(--accent-green);
 		margin-block: var(--paragraph-spacing);
-		align-items: end;
 		align-self: flex-end;
 	}
 }
@@ -930,6 +904,12 @@ li.reference {
 	&:hover {
 		rotate: 3deg;
 	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.flashcard, .flashcard2, .full-card {
+			transition: none;
+		}
+	}
 }
 
 .flashcard2 {
@@ -947,6 +927,12 @@ li.reference {
 	transition-property: transform;
 	transition-timing-function: ease-in-out;
 	transform-style: preserve-3d;
+
+	@media (prefers-reduced-motion: reduce) {
+		.flashcard, .flashcard2, .full-card {
+			transition: none;
+		}
+	}
 
 	&:hover{
 		transform: rotateY(180deg);
@@ -997,7 +983,7 @@ li.reference {
 	.card-hint {
 		font-size: var(--content);
 		color: var(--accent-red);
-		align-items: flex-end;
+		align-self: flex-end;
 	}
 }
 
@@ -1231,6 +1217,25 @@ repeating-linear-gradient(
 ); */
 
 /* try vertical trim for the <sups> whenever you try the ruled pages look again */
+
+/* Body image attempt 1 */
+	/* &::before {
+		content: "";
+		display: none; */
+
+		/* @media (width > 768px) {
+			inset-inline-start: -4rem;
+			position: absolute;
+			inset-block-start: 0;
+			inset-block-end: 0;
+			inline-size: var(--paragraph-spacing);
+			background-image: url("images/fighole3.png");
+			background-repeat: repeat;
+			https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/background-repeat
+			background-size: 100%;
+			display: block;
+				Makes the holes start further from the margin when on a larger screen
+		} */
 
 
 

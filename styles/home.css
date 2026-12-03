@@ -27,7 +27,6 @@
 --primary-typeface:'Be Vietnam Pro',sans-serif;
 --metadata-typeface:var(--primary-typeface);
 --accent-typeface:'Architects Daughter', cursive;
---accent-typeface2:'Annie Use Your Telescope', cursive;
 /* TEXTSIZES */
 --basetext:0.5rem;
 --text-xsml: calc(1.8*var(--basetext));
