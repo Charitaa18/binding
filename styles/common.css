@@ -789,7 +789,7 @@ li.reference {
 	}
 }
 
-.sidenote {
+.sidenote-accent {
 		font-family: var(--heading-typeface);
 		font-size: var(--content);
 		padding: var(--paragraph-spacing);
@@ -798,6 +798,14 @@ li.reference {
 		max-inline-size: var(--page-max-sticky);
 		rotate: 2deg;
 	}
+
+.sidenote {
+	font-family: var(--accent-typeface);
+	font-size: var(--content);
+	rotate: 1deg;
+	max-inline-size: 30ch;
+	color: var(--primary-blue);
+}
 
 .sticky-stack {
 	--peellength-y: 21rem;
