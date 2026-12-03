@@ -504,6 +504,10 @@ mark {
 		/* Is there a way to blur the mark without blurring the text */
 
 	@media (width > 768px) {
+		p:hover &, li:hover & {
+			background-color: var(--pastel-purple);
+				/* For when you hover on paragraphs inside marked ones */
+		}
 		background-color: transparent;
 		transition-duration: 0.2s;
 		/* transition-timing-function: ease-in-out; */
@@ -517,14 +521,8 @@ mark {
 			transition: none;
 		}
 	}
-
-
-	@media (width > 768px) {
-		p:hover & {
-		background-color: var(--pastel-purple);
-		}
-	}
 }
+
 
 #top, .article-link {
 	background-color: var(--accent-pink);
@@ -782,15 +780,6 @@ li.reference {
 	}
 }
 
-.sidenote-accent {
-		font-family: var(--heading-typeface);
-		font-size: var(--content);
-		padding: var(--paragraph-spacing);
-		border: dashed var(--primary-green) 0.2rem;
-		border-radius: var(--section-spacing);
-		rotate: 2deg;
-	}
-
 .sidenote {
 	font-family: var(--accent-typeface);
 	font-size: var(--content);
@@ -802,6 +791,12 @@ li.reference {
 		display: block;
 		max-inline-size: 25ch;
 		margin-block: var(--paragraph-spacing);
+		font-family: var(--heading-typeface);
+		font-size: var(--content);
+		padding: var(--paragraph-spacing);
+		border: dashed var(--primary-green) 0.2rem;
+		border-radius: var(--section-spacing);
+		rotate: 2deg;
 	}
 }
 
@@ -904,12 +899,6 @@ li.reference {
 	&:hover {
 		rotate: 3deg;
 	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.flashcard, .flashcard2, .full-card {
-			transition: none;
-		}
-	}
 }
 
 .flashcard2 {
@@ -927,12 +916,6 @@ li.reference {
 	transition-property: transform;
 	transition-timing-function: ease-in-out;
 	transform-style: preserve-3d;
-
-	@media (prefers-reduced-motion: reduce) {
-		.flashcard, .flashcard2, .full-card {
-			transition: none;
-		}
-	}
 
 	&:hover{
 		transform: rotateY(180deg);
@@ -993,6 +976,12 @@ li.reference {
 		font-family: var(--primary-typeface);
 		color: var(--primary-purple);
 		text-decoration: double underline;
+	}
+}
+
+.flashcard, .flashcard2, .full-card {
+	@media (prefers-reduced-motion: reduce) {
+			transition: none;
 	}
 }
 

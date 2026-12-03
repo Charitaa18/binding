@@ -58,7 +58,7 @@ mark {
 	}
 
 	@media (width > 768px) {
-		p:hover & {
+		p:hover &, li:hover & {
 		background-color: var(--pastel-purple2);
 		}
 	}
