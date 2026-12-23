@@ -89,9 +89,7 @@ h1{
 	margin-block: var(--paragraph-spacing);
 	text-transform: uppercase;
 	line-height: var(--tight);
-
-	/* @media (width > 600px) { */
-		font-size: clamp(calc(var(--heading)/1.1), 10vw , var(--heading-lrg));
+	font-size: clamp(calc(var(--heading)/1.1), 10vw , var(--heading-lrg));
 }
 
 h2, h3 {
@@ -163,34 +161,12 @@ section {
 	margin-block-start: var(--section-spacing);
 }
 
-.combining {
-	margin-block-start: var(--divider-spacing);
-	padding-block-end: var(--divider-spacing);
-}
-
 .divider {
 	margin-block-start: var(--section-spacing);
 	filter: drop-shadow(var(--shadow1));
 		/* https://typography-interaction-2627.github.io/topic/advanced-css/#filter */
 		/* https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/filter */
 		/* So the shape alone gets the shadow not the whole box */
-
-	/* &.cross {
-		background-color: var(--pastel-green);
-	} */
-
-	/* &.swanson {
-		background-color: var(--pastel-yellow);
-	}
-
-	&.reinfurt {
-		background-color: var(--pastel-purple);
-	} */
-
-	summary {
-		list-style-type:none;
-		cursor: pointer;
-	}
 
 	.section-number {
 		display: inline-block;
@@ -224,30 +200,8 @@ section {
 		position: relative;
 		border-radius: var(--base-spacing);
 		border-top-left-radius: 0;
-
-
-		&::after {
-			content: "";
-			position: absolute;
-			inset-block-start: calc(2*var(--paragraph-spacing));
-			inset-inline-end: var(--paragraph-spacing);
-
-			width: 0;
-			height: 0;
-			transform: rotate(0deg);
-
-			border-top-width: 0.5rem;
-			border-top-style: solid;
-			border-top-color: transparent;
-
-			border-bottom-width: 0.5rem;
-			border-bottom-style: solid;
-			border-bottom-color: transparent;
-
-			border-left-width: 0.5rem;
-			border-left-style: solid;
-			border-left-color: var(--primary-black);
-		}
+		/* list-style-type:none; */
+		cursor: pointer;
 
 	}
 	&[open] .divider-title {
@@ -312,7 +266,7 @@ section {
 }
 
 footer {
-	margin-block-end: var(--section-spacing);
+	margin-block: var(--divider-spacing);
 
 	&.colophon {
 		& p {
