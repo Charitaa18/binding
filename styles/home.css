@@ -213,12 +213,19 @@ section {
 	}
 }
 
+
+	.divider + .divider {
+	margin-block-start: -5rem;
+	}
+
 .divider-title {
 	background-color: var(--pastel-purple);
 	padding: var(--section-spacing);
 	padding-inline-start: var(--paragraph-spacing);
-	border-top-right-radius: var(--base-spacing);
-	border-top-left-radius: var(--base-spacing);
+	border-top-right-radius: 1rem;
+	border-top-left-radius: 1rem;
+	/* margin-block-end: 7rem; */
+	padding-block-end: 7rem;
 
 		h2 {
 		margin-block: 0;
@@ -230,7 +237,7 @@ section {
 	} */
 
 }
-.divider .cross {
+.divider.cross {
 	.divider-title {
 		border-top-left-radius: 0;
 
