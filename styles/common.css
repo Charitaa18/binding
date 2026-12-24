@@ -20,6 +20,7 @@
 --stickynote:rgb(234, 198, 159);
 --highlight: rgb(239, 234, 197);
 --greyshadow: rgb(213, 213, 213);
+--tapecolour:rgb(185, 182, 182);
 /* TYPEFACE */
 --heading-typeface:'architects daughter',sans-serif;
 --primary-typeface:'Be Vietnam Pro',sans-serif;
@@ -375,7 +376,7 @@ nav {
 		ol.toc::before {
 			content: "";
 			position: absolute;
-			background-color: rgb(185, 182, 182);
+			background-color: var(--tapecolour);
 			inline-size: 8rem;
 			block-size: 2rem;
 			rotate: -2deg;

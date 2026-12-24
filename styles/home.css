@@ -21,6 +21,7 @@
 --stickynote:rgb(234, 198, 159);
 --highlight: rgb(239, 234, 197);
 --greyshadow: rgb(213, 213, 213);
+--tapecolour:rgb(185, 182, 182);
 /* TYPEFACE */
 --heading-typeface:'architects daughter',sans-serif;
 --primary-typeface:'Be Vietnam Pro',sans-serif;
@@ -227,14 +228,27 @@ section {
 	/* margin-block-end: 7rem; */
 	padding-block-end: 7rem;
 
+
 		h2 {
 		margin-block: 0;
 		color: var(--primary-black);
+		padding-block-end: var(--paragraph-spacing);
+		border-block-end: 0.1rem solid var(--primary-grey);
 	}
 
-	/* .author-title {
-		margin-block-start: 0;
-	} */
+	a {
+		display: inline-block;
+		font-size: var(--content-lrg);
+		/* margin-block-start: var(--section-spacing); */
+		color: var(--accent-red);
+		font-family: var(--heading-typeface);
+	}
+
+	.folderinfo {
+		display: flex;
+		justify-content: space-between;
+		margin-block-start: var(--section-spacing);
+	}
 
 }
 .divider.cross {
@@ -245,9 +259,36 @@ section {
 }
 
 footer {
-	margin-block: var(--divider-spacing);
+	margin-block-start: calc(1.5*var(--divider-spacing));
+	margin-block-end: var(--section-spacing);
 
 	&.colophon {
+		position: relative;
+		padding: var(--section-spacing);
+		background-color: var(--primary-white);
+		box-shadow: var(--shadow2);
+
+		&::before {
+			content: "";
+			position: absolute;
+			background-color:  var(--tapecolour);
+			/* margin-inline-start: var(--divider-spacing); */
+			inline-size: 12rem;
+			block-size: 2rem;
+			rotate: 2deg;
+			opacity:50% ;
+			inset-block-start: -1rem;
+			inset-inline-start: 18rem;
+
+		}
+		& h3 {
+			color: var(--accent-red);
+			font-family:var(--accent-typeface);
+			font-size: clamp(var(--metadata), 6vw, var(--subheading-lrg));
+			rotate: -1.5deg;
+			font-weight: var(--regular-wt);
+		}
+
 		& p {
 		font-size: var(--references);
 		font-family: var(--primary-typeface);
