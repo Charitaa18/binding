@@ -2,9 +2,6 @@
 /* BACKGROUND */
 --background-opt1: rgb(244, 244, 244);
 --background-opt2: linear-gradient(to bottom,rgb(180, 180, 180)5%, rgb(180, 180, 180) 5%, rgb(107, 111, 143) 70%, rgb(146, 173, 178));
-	/* Positioning color stops with liner gradient */
-	/* https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Images/Using_gradients */
-	/* You can choose the direction of the gradient and also the percentage of space taken up by each colour.  */
 /* COLOURS */
 --primary-black: rgb(0, 0, 0);
 --primary-white: rgb(243, 243, 243);
@@ -164,53 +161,28 @@ section {
 .divider {
 	margin-block-start: var(--section-spacing);
 	filter: drop-shadow(var(--shadow1));
-		/* https://typography-interaction-2627.github.io/topic/advanced-css/#filter */
-		/* https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/filter */
-		/* So the shape alone gets the shadow not the whole box */
+	/* border: 4rem solid red; */
 
-	.section-number {
+	&.cross &.section-number {
 		display: inline-block;
-		padding: var(--paragraph-spacing);
-		border-top-right-radius: var(--base-spacing);
-		border-top-left-radius: var(--base-spacing);
 		font-weight: var(--bold-wt);
+		margin-inline-start: 3rem;
 	}
 
 	&.swanson .section-number {
-		margin-inline-start: 6rem;
+		margin-inline-start: 9rem;
 
 		@media (width > 768px) {
-			margin-inline-start: 10rem;
+			margin-inline-start: 12rem;
 		}
 	}
+
 	&.reinfurt .section-number {
-		margin-inline-start: 12rem;
+		margin-inline-start: 18rem;
 
 		@media (width > 768px) {
-			margin-inline-start: 20rem;
+			margin-inline-start: 24rem;
 		}
-	}
-
-	.divider-title {
-		display: flex;
-		flex-direction: column;
-		row-gap: var(--base-spacing);
-		background-color: var(--pastel-green);
-		padding: var(--paragraph-spacing);
-		position: relative;
-		border-radius: var(--base-spacing);
-		border-top-left-radius: 0;
-		/* list-style-type:none; */
-		cursor: pointer;
-
-	}
-	&[open] .divider-title {
-		border-bottom-left-radius: 0;
-		border-bottom-right-radius: 0;
-	}
-
-	&[open] .divider-title::after {
-		transform: rotate(90deg);
 	}
 
 	&.cross .section-number,
@@ -231,38 +203,38 @@ section {
 		background-color: var(--pastel-purple);
 	}
 
-	.divider-more {
-		border-radius: var(--base-spacing);
-		padding-block-start: var(--base-spacing);
-		padding-block-end: var(--paragraph-spacing);
-		padding-inline: var(--paragraph-spacing);
-		border-top-left-radius: 0;
-		border-top-right-radius: 0;
-
-		a {
-			display: block;
-			font-size: var(--content-lrg);
-			font-family: var(--heading-typeface);
-			color: var(--accent-red);
-			margin-block: var(--paragraph-spacing);
-		}
-
-		@media (width > 768px) {
-			a:hover {
-			color: var(--primary-blue);
-			}
-		}
+	.section-number {
+		display: inline-block;
+		padding: var(--paragraph-spacing);
+		border-top-right-radius: var(--base-spacing);
+		border-top-left-radius: var(--base-spacing);
+		font-weight: var(--bold-wt);
+		background-color: var(--pastel-purple);
 	}
+}
 
-	h2 {
+.divider-title {
+	background-color: var(--pastel-purple);
+	padding: var(--section-spacing);
+	padding-inline-start: var(--paragraph-spacing);
+	border-top-right-radius: var(--base-spacing);
+	border-top-left-radius: var(--base-spacing);
+
+		h2 {
 		margin-block: 0;
 		color: var(--primary-black);
 	}
 
-	.author-title {
+	/* .author-title {
 		margin-block-start: 0;
-	}
+	} */
 
+}
+.divider .cross {
+	.divider-title {
+		border-top-left-radius: 0;
+
+	}
 }
 
 footer {
@@ -273,6 +245,9 @@ footer {
 		font-size: var(--references);
 		font-family: var(--primary-typeface);
 		color: var(--primary-black);
+		}
+		& cite {
+			font-weight: var(--regular-wt);
 		}
 	}
 }
